@@ -1,5 +1,11 @@
 # @statelyai/inspect
 
+## 0.7.3
+
+### Patch Changes
+
+- [#61](https://github.com/statelyai/inspect/pull/61) [`a0ad4d6`](https://github.com/statelyai/inspect/commit/a0ad4d6f515eca900a88180115d39e4edd1f9fa5) Thanks [@davidkpiano](https://github.com/davidkpiano)! - Warn once per inspector when it receives XState v6 events. For v6, use `createInspector` from `@statelyai/sdk/inspect`.
+
 ## 0.7.2
 
 ### Patch Changes
