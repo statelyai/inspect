@@ -6,7 +6,8 @@ import {
 import { Adapter, StatelyInspectionEvent } from './types';
 import WebSocket from 'isomorphic-ws';
 import safeStableStringify from 'safe-stable-stringify';
-import { Observer, Subscribable, toObserver } from 'xstate';
+import { Observer, Subscribable } from 'xstate';
+import { toObserver } from './utils';
 
 export interface WebSocketInspectorOptions extends InspectorOptions {
   url: string;

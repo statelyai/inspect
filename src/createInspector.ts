@@ -119,6 +119,8 @@ export function createInspector<TAdapter extends Adapter>(
     defaultInspectorOptions.serializationDepthLimit;
   const safeStringify = createSafeStringify(depthLimit);
 
+  let warnedAboutV6 = false;
+
   function sendAdapter(inspectionEvent: StatelyInspectionEvent): void {
     if (options?.filter && !options.filter(inspectionEvent)) {
       // Event filtered out
@@ -224,6 +226,20 @@ export function createInspector<TAdapter extends Adapter>(
     },
     inspect: {
       next: (event) => {
+        // v6 includes the initial snapshot on registration and emits transitions.
+        const type: string = event.type;
+        if (
+          type === '@xstate.transition' ||
+          (type === '@xstate.actor' && 'snapshot' in event)
+        ) {
+          if (!warnedAboutV6) {
+            warnedAboutV6 = true;
+            console.warn(
+              '@statelyai/inspect supports XState v5 only. For XState v6, install @statelyai/sdk and import createInspector from "@statelyai/sdk/inspect".'
+            );
+          }
+          return;
+        }
         idleCallback(function inspectNext() {
           const convertedEvent = convertXStateEvent(event, depthLimit);
           if (convertedEvent) {
