@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { createInspector } from './createInspector';
 import { StatelyInspectionEvent, Adapter, StatelyEventEvent } from './types';
 import { createActor, createMachine } from 'xstate';
@@ -584,4 +584,24 @@ test('serialization with custom depth limit works correctly', () => {
       resolve();
     }, 100);
   });
+});
+
+test('warns once and skips XState v6 observations', async () => {
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  const send = vi.fn();
+  const { inspect } = createInspector({ send, start() {}, stop() {} });
+  try {
+    const next = inspect.next as (event: unknown) => void;
+    next({ type: '@xstate.actor', snapshot: {}, actorRef: { id: 'order' } });
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining('@statelyai/sdk/inspect')
+    );
+    next({ type: '@xstate.transition' });
+    next({ type: '@xstate.actor', snapshot: {}, actorRef: { id: 'payment' } });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(send).not.toHaveBeenCalled();
+  } finally {
+    warn.mockRestore();
+  }
 });

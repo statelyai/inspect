@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { createActor, createMachine } from 'xstate';
 import { createBrowserInspector } from './';
 import { StatelyActorEvent } from './types';
@@ -49,9 +49,7 @@ test('inspector observes a state machine', async () => {
     '*'
   );
 
-  await new Promise<void>((res) => {
-    setTimeout(res, 30);
-  });
+  await vi.waitFor(() => expect(events).toHaveLength(7));
 
   expect(events.map((ev) => ev.type)).toMatchInlineSnapshot(`
     [

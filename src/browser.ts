@@ -1,5 +1,6 @@
 import safeStringify from 'fast-safe-stringify';
-import { AnyEventObject, Observer, Subscribable, toObserver } from 'xstate';
+import { AnyEventObject, Observer, Subscribable } from 'xstate';
+import { toObserver } from './utils';
 import {
   InspectorOptions,
   createInspector,

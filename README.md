@@ -4,7 +4,11 @@
 
 <!-- legacy XState compatibility from package.json#peerDependencies -->
 
-`@statelyai/inspect` is the legacy inspection package for existing XState v5 integrations. Its current APIs and releases remain available. For new projects and XState v6, use `createInspector` from `@statelyai/sdk/inspect`:
+`@statelyai/inspect` is the legacy inspection package for existing XState v5 integrations. Its current APIs and releases remain available.
+
+## XState v6
+
+If your bundler reports that XState does not export `toObserver`, you may be using an older release of `@statelyai/inspect` with XState v6. For new projects and XState v6, use `createInspector` from `@statelyai/sdk/inspect`:
 
 ```bash
 npm install @statelyai/sdk
@@ -15,19 +19,22 @@ By default, the SDK sends inspection events to the Stately-hosted relay at `wss:
 ```ts
 import { createActor } from 'xstate';
 import { createInspector } from '@statelyai/sdk/inspect';
-import { machine } from './someMachine';
+import { orderMachine, paymentMachine } from './machines';
 
 const inspector = createInspector();
-const actor = createActor(machine, { inspect: inspector.inspect });
-actor.start();
+const { inspect } = inspector;
+createActor(orderMachine, { id: 'Order', inspect }).start();
+createActor(paymentMachine, { id: 'Payment', inspect }).start();
 
 await inspector.ready;
 console.log(inspector.inspectorUrl);
 ```
 
+Reuse the same `inspect` callback for each root actor to see both machines in one session. Open the logged URL and select a machine to view its active state.
+
 The SDK does not open a browser automatically and omits snapshot context by default. It is not a drop-in replacement for this package. Read [Migrate to SDK inspection](https://github.com/statelyai/xstate/blob/next/docs/migrate-inspector.md) before migrating factories, options, manual inspection, or transports. There is no compatibility wrapper.
 
-The sections below document the existing legacy APIs.
+## XState v5
 
 The `@statelyai/inspect` package enables developers to visually inspect state transitions and actor communication in any JavaScript/TypeScript app.
 
