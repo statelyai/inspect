@@ -7,11 +7,9 @@ The inspector for XState v5 actors. For XState v6, use `createInspector` from `@
 ```sh
 pnpm install
 pnpm test --run
-CI=1 pnpm verify  # types, tests, build, and package check
+pnpm verify       # types, tests, build, and package check
 pnpm changeset    # required for changes that users notice
 ```
-
-Without `CI=1`, the tests inside `pnpm verify` stay in watch mode and it never finishes.
 
 ## Where things live
 
