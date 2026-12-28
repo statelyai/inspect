@@ -17,6 +17,6 @@ export function toObserver<T>(
   observer: Observer<T> | ((value: T) => void)
 ): Observer<T> {
   return typeof observer === 'function'
-    ? { next: observer }
+    ? { next: observer.bind(undefined) }
     : { next: observer.next?.bind(observer) };
 }
