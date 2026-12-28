@@ -21,5 +21,5 @@ Without `CI=1`, the tests inside `pnpm verify` stay in watch mode and it never f
 
 ## Rules
 
-- Keep `#uuid` external in `tsdown.config.ts`. `package.json` maps it to `src/uuid-node.ts` or `src/uuid-browser.ts`, so bundling it breaks one platform.
+- Keep `#uuid` external in `tsdown.config.ts`. `package.json` maps it to the built copy of `src/uuid-node.ts` or `src/uuid-browser.ts` in `dist/`, so bundling it breaks one platform.
 - Update `README.md` with any change to options or exports.
