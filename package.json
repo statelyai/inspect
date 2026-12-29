@@ -65,7 +65,7 @@
     "watch": "tsdown --watch",
     "test": "vitest",
     "typecheck": "tsc --noEmit",
-    "verify": "pnpm typecheck && pnpm test -- --run && pnpm build && pnpm validate:package",
+    "verify": "pnpm typecheck && pnpm test --run && pnpm build && pnpm validate:package",
     "validate:package": "publint",
     "prepublishOnly": "pnpm run build",
     "changeset": "changeset",
